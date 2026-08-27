@@ -1,0 +1,25 @@
+{
+  "name": "lexai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LexAI — legal information for everyday disputes in India. One self-contained HTML file.",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node tests/smoke.js && node tests/smoke3.js && node tests/smoke4.js && node tests/smoke5.js && node tests/smoke6.js && node tests/verify-fixes.js && node tests/contrast.js && node tests/icscheck.js",
+    "test:tabs": "node tests/smoke.js",
+    "test:papers": "node tests/smoke3.js",
+    "test:money": "node tests/smoke4.js",
+    "test:help": "node tests/smoke5.js",
+    "test:languages": "node tests/smoke6.js",
+    "test:law": "node tests/verify-fixes.js",
+    "test:contrast": "node tests/contrast.js",
+    "test:calendar": "node tests/icscheck.js",
+    "deck": "node deck/deck.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.48.0",
+    "node-ical": "^0.18.0",
+    "pptxgenjs": "^3.12.0"
+  }
+}
