@@ -657,8 +657,10 @@ const UI={
 
 /* ══ legal corpus ═════════════════════════════════════════════════
    Every provision below is named so it can be independently checked.
-   Reviewed against India Code / official portals, August 2026.      */
-const DOCWORDS=["receipt","receipts","agreement","contract","bill","invoice","statement","email","message","whatsapp","sms","photo","photograph","video","screenshot","letter","notice","record","copy","fir","complaint","policy","slip","payslip","challan","रसीद","अनुबंध","बिल","रिकॉर्ड","ईमेल","संदेश","तस्वीर","फोटो","पत्र","नोटिस","शिकायत","पर्ची","प्रति"];
+   Reviewed against India Code / official portals, August 2026.
+   Flag and moot keywords match whole words and their inflections (see
+   kwRx); end a keyword with * to match it as a word stem instead.  */
+const DOCWORDS=["receipt","receipts","agreement","contract","bill","invoice","statement","email","message","whatsapp","sms","photo","photograph","photocopy","video","screenshot","letter","notice","record","copy","fir","complaint","policy","slip","payslip","challan","रसीद","अनुबंध","बिल","रिकॉर्ड","ईमेल","संदेश","तस्वीर","फोटो","पत्र","नोटिस","शिकायत","पर्ची","प्रति"];
 const LAWWORDS=["section","sec.","s.","act","rule","clause","धारा","अधिनियम","नियम","संहिता"];
 
 const CATS=[
@@ -695,13 +697,13 @@ const CATS=[
    p:L("Locking a tenant out, entering the premises without consent, or threatening the tenant to force them out can amount to criminal trespass and criminal intimidation — cognizable offences the police must record.","किरायेदार को बाहर बंद करना, बिना सहमति परिसर में घुसना या धमकाना आपराधिक अतिचार तथा आपराधिक अभित्रास हो सकता है — ये संज्ञेय अपराध हैं जिन्हें पुलिस को दर्ज करना होगा।"),
    url:"https://www.indiacode.nic.in/handle/123456789/20062"}],
  flags:[
-  {kw:["lock","locked","lockout","threw out","thrown out","forced","ताला","निकाल","बेदखल","धमक"],
+  {kw:["lock","locked","lockout","threw out","thrown out","kicked out","evicted","padlock","forced","ताला","ताले","निकाल","बेदखल","धमक"],
    t:L("You may have been dispossessed unlawfully","संभवतः आपको गैर-कानूनी रूप से बेदखल किया गया"),
    d:L("This changes your remedy and your deadline. Section 6 of the Specific Relief Act gives you a fast possession suit — but only for six months from the day you were put out. File a police complaint the same day; the FIR or DD entry fixes the date.","इससे आपका उपचार और समय-सीमा दोनों बदल जाते हैं। विशिष्ट अनुतोष अधिनियम की धारा 6 शीघ्र कब्ज़ा-वाद देती है — पर बेदखली से केवल छह माह तक। उसी दिन पुलिस शिकायत करें; प्राथमिकी या डीडी प्रविष्टि तारीख़ तय कर देती है।"),
    sev:3,limitOverride:{days:180,label:L("6 months to sue for possession","कब्ज़ा वापसी हेतु 6 माह"),
      basis:L("Specific Relief Act 1963, Section 6(2)(a) — no such suit shall be brought after the expiry of six months from the date of dispossession.","विशिष्ट अनुतोष अधिनियम 1963, धारा 6(2)(क) — बेदखली की तारीख़ से छह माह बाद ऐसा वाद नहीं लाया जा सकता।"),
      from:L("the day you were put out","जिस दिन आपको बाहर किया गया")}},
-  {kw:["water","electricity","power","cut","बिजली","पानी","काट"],
+  {kw:["water","electricity","power","cut","powercut","बिजली","पानी","काट"],
    t:L("Cutting utilities is not a legal remedy","सुविधाएँ काटना कानूनी उपचार नहीं है"),
    d:L("A landlord may not disconnect water or electricity to force a tenant out, even for unpaid rent. Courts routinely order restoration, and the disconnection itself strengthens your case.","किराया बकाया होने पर भी मकान मालिक पानी-बिजली नहीं काट सकता। न्यायालय बहाली का आदेश देते हैं और यह कृत्य आपके पक्ष को मज़बूत करता है।"),sev:3},
   {kw:["deposit","security","advance","जमा","सिक्योरिटी","एडवांस"],
@@ -782,7 +784,7 @@ const CATS=[
   {kw:["online","website","app","amazon","flipkart","e-commerce","order","ऑनलाइन","वेबसाइट","ऐप","ऑर्डर"],
    t:L("E-commerce rules give you an extra lever","ई-कॉमर्स नियम आपको अतिरिक्त आधार देते हैं"),
    d:L("Under the Consumer Protection (E-Commerce) Rules 2020 the platform must display seller details and appoint a grievance officer who has to acknowledge within 48 hours and resolve within one month. Failure to do so is itself a ground of complaint.","उपभोक्ता संरक्षण (ई-कॉमर्स) नियम 2020 के अनुसार प्लेटफ़ॉर्म को विक्रेता विवरण दिखाना और शिकायत अधिकारी नियुक्त करना होगा, जिसे 48 घंटे में पावती और एक माह में निपटारा करना होगा। ऐसा न करना स्वयं शिकायत का आधार है।")},
-  {kw:["hospital","doctor","medical","surgery","treatment","अस्पताल","डॉक्टर","इलाज","शल्य"],
+  {kw:["hospital","doctor","medical","surgery","treatment","hospitalised","hospitalized","अस्पताल","डॉक्टर","इलाज","शल्य*"],
    t:L("Medical services are covered — but need a second opinion on record","चिकित्सा सेवाएँ शामिल हैं — पर रिकॉर्ड में दूसरी राय ज़रूरी"),
    d:L("Medical services for consideration fall squarely within the Act. Ask for your complete case papers in writing under the hospital's own record rules before you file — a commission will want an independent medical opinion on what went wrong.","शुल्क लेकर दी गई चिकित्सा सेवाएँ इस अधिनियम में आती हैं। दाख़िल करने से पहले अपने पूरे केस पेपर लिखित में माँगें — आयोग को स्वतंत्र चिकित्सकीय राय चाहिए होगी।"),sev:3},
   {kw:["insurance","claim rejected","policy","बीमा","दावा खारिज","पॉलिसी"],
@@ -860,13 +862,13 @@ const CATS=[
    p:L("Where the Commission finds refusal without reasonable cause, or malafide denial, or knowingly giving incorrect information, it shall impose a penalty of ₹250 each day till the application is received, up to a maximum of ₹25,000, and may recommend disciplinary action.","जहाँ आयोग पाए कि बिना उचित कारण इनकार, दुर्भावनापूर्ण अस्वीकृति या जानबूझकर गलत सूचना दी गई, वह प्रतिदिन ₹250, अधिकतम ₹25,000 का दंड लगाएगा तथा अनुशासनिक कार्रवाई की सिफ़ारिश कर सकता है।"),
    url:"https://www.indiacode.nic.in/handle/123456789/1362"}],
  flags:[
-  {kw:["no reply","not replied","silence","nothing","45 days","60 days","जवाब नहीं","कोई उत्तर नहीं","चुप"],
+  {kw:["no reply","not replied","silence","nothing","45 days","60 days","जवाब नहीं","कोई उत्तर नहीं","चुप","चुप्पी"],
    t:L("This is a deemed refusal — appeal now","यह 'माना गया इनकार' है — अभी अपील करें"),
    d:L("Your thirty-day appeal window is already running from day 31 after you filed, not from some future reply. Do not wait for the PIO to respond; the appeal is what forces a response.","आपकी तीस दिन की अपील अवधि आवेदन के 31वें दिन से चल रही है, किसी भविष्य के उत्तर से नहीं। प्रतीक्षा न करें; अपील ही उत्तर दिलाती है।"),sev:3},
   {kw:["fee","charge","photocopy","payment","₹","rs","शुल्क","फीस","फोटोकॉपी"],
    t:L("A late fee demand is not payable","विलंब के बाद शुल्क की माँग देय नहीं"),
    d:L("If the thirty days had already lapsed when they raised the demand, Section 7(6) makes the information free. Say this in one line in your appeal and cite the section.","यदि माँग करते समय तीस दिन बीत चुके थे, तो धारा 7(6) के अनुसार सूचना निःशुल्क है। अपील में एक पंक्ति में यह लिखें और धारा उद्धृत करें।")},
-  {kw:["third party","personal information","exempt","section 8","denied","तृतीय पक्ष","व्यक्तिगत","छूट","धारा 8"],
+  {kw:["third party","personal information","exempt","exemption","section 8","denied","तृतीय पक्ष","व्यक्तिगत","छूट","धारा 8"],
    t:L("An exemption must be specific, not a label","छूट विशिष्ट होनी चाहिए, केवल लेबल नहीं"),
    d:L("A PIO must identify which clause of Section 8(1) applies and why. A bare citation of 'personal information' without showing there is no public interest is a standard ground on which Commissions overturn refusals.","लोक सूचना अधिकारी को बताना होगा कि धारा 8(1) का कौन-सा खंड और क्यों लागू है। केवल 'व्यक्तिगत सूचना' कह देना, बिना यह दिखाए कि कोई लोकहित नहीं, वह आधार है जिस पर आयोग इनकार पलटते हैं।")}],
  steps:[
@@ -903,7 +905,7 @@ const CATS=[
     want:L("Ask for the despatch register entry and the postal proof. If the PIO cannot produce a despatch number and date, the delay is theirs on the record.","प्रेषण रजिस्टर की प्रविष्टि और डाक प्रमाण माँगें। यदि लोक सूचना अधिकारी प्रेषण संख्या व तारीख़ नहीं दे सकते, तो रिकॉर्ड पर विलंब उन्हीं का है।"),
     judge:L("PIO, produce the despatch register. Appellant, how many days do you compute?","लोक सूचना अधिकारी, प्रेषण रजिस्टर प्रस्तुत करें। अपीलार्थी, आप कितने दिन गिनते हैं?")},
    {opp:L("In any case the information is exempt as personal information of third parties.","किसी भी स्थिति में यह सूचना तृतीय पक्ष की व्यक्तिगत सूचना के रूप में छूट प्राप्त है।"),
-    kw:["public interest","public money","8(1)(j)","larger","no relation","official","severance","लोकहित","सार्वजनिक धन","संबंध नहीं","शासकीय","पृथक"],
+    kw:["public interest","public money","8(1)(j)","larger","no relation","official","severance","लोकहित","सार्वजनिक धन","संबंध नहीं","शासकीय","पृथक","पृथक्करण"],
     want:L("That the information relates to official acts paid for from public funds, and in any event Section 10 requires severance — giving you the part that is not exempt rather than refusing everything.","यह सूचना सार्वजनिक धन से किए गए शासकीय कार्यों से संबंधित है, और वैसे भी धारा 10 के अनुसार पृथक्करण आवश्यक है — पूरा इनकार नहीं, बल्कि छूट-रहित भाग देना।"),
     judge:L("Section 10 is on the statute book. Why was severance not attempted?","धारा 10 अधिनियम में मौजूद है। पृथक्करण का प्रयास क्यों नहीं हुआ?")}]}}
 ];
@@ -942,16 +944,16 @@ CATS.push(
    p:L("An aggrieved woman may make a written complaint to the Internal Committee within three months of the incident, extendable by a further three months where the Committee is satisfied that circumstances prevented an earlier complaint.","व्यथित महिला घटना के तीन माह के भीतर आंतरिक समिति को लिखित शिकायत कर सकती है; समिति संतुष्ट हो कि परिस्थितियों ने रोका, तो तीन माह और।"),
    url:"https://www.indiacode.nic.in/handle/123456789/2104"}],
  flags:[
-  {kw:["terminated","fired","sacked","removed","dismissed","let go","निकाल","बर्खास्त","हटा","सेवा समाप्त"],
+  {kw:["terminated","fired","sacked","removed","dismissed","let go","निकाल","बर्खास्त","बर्खास्तगी","हटा","सेवा समाप्त"],
    t:L("Termination adds a second, faster claim","सेवा-समाप्ति एक दूसरा, तेज़ दावा जोड़ती है"),
    d:L("Two things now run in parallel: your wage claim under the Code on Wages, and an industrial dispute over the termination itself before the conciliation officer. Raise both — the conciliation route often produces a settlement well before the wage authority decides.","अब दो चीज़ें साथ चलती हैं: वेतन संहिता के अंतर्गत वेतन दावा, और सेवा-समाप्ति पर सुलह अधिकारी के समक्ष औद्योगिक विवाद। दोनों उठाएँ — सुलह मार्ग प्रायः वेतन प्राधिकारी के निर्णय से बहुत पहले समझौता करा देता है।"),sev:3},
-  {kw:["harass","harassment","touch","comment","inappropriate","posh","उत्पीड़न","छेड़","अनुचित","टिप्पणी"],
+  {kw:["harass","harassment","touch","comment","inappropriate","inappropriately","posh","उत्पीड़न","उत्पीड़ित","छेड़","छेड़छाड़","अनुचित","टिप्पणी"],
    t:L("A POSH complaint has its own clock — three months","पॉश शिकायत की अपनी समय-सीमा है — तीन माह"),
    d:L("This is much shorter than the wage deadline and it is measured from the last incident. Write to the Internal Committee now; if the workplace has none, the complaint goes to the district Local Committee instead, and the absence of a Committee is itself an offence.","यह वेतन की समय-सीमा से बहुत कम है और अंतिम घटना से गिनी जाती है। अभी आंतरिक समिति को लिखें; समिति न हो तो शिकायत ज़िला स्थानीय समिति को जाती है, और समिति का न होना स्वयं में अपराध है।"),sev:3,
    limitOverride:{days:90,label:L("3 months to complain to the Internal Committee","आंतरिक समिति को शिकायत हेतु 3 माह"),
      basis:L("POSH Act 2013, Section 9(1) — complaint within three months of the incident, or of the last incident in a series; extendable by three months for recorded reasons.","पॉश अधिनियम 2013, धारा 9(1) — घटना, या शृंखला की अंतिम घटना से तीन माह में शिकायत; दर्ज कारणों से तीन माह और।"),
      from:L("the last incident","अंतिम घटना")}},
-  {kw:["gig","delivery","freelance","contract","platform","गिग","डिलीवरी","फ्रीलांस","ठेका","प्लेटफ़ॉर्म"],
+  {kw:["gig","delivery","freelance","freelancer","contract","contractor","contractual","platform","गिग","डिलीवरी","फ्रीलांस","फ्रीलांसर","ठेका","प्लेटफ़ॉर्म"],
    t:L("Contract and platform workers are not outside the law","ठेका व प्लेटफ़ॉर्म कर्मी कानून से बाहर नहीं"),
    d:L("Being called a contractor does not decide the question — the authority looks at control, supervision and continuity in practice. The Code on Social Security 2020 also recognises gig and platform workers as a distinct protected class.","'ठेकेदार' कह देने से प्रश्न तय नहीं होता — प्राधिकारी व्यवहार में नियंत्रण, पर्यवेक्षण व निरंतरता देखता है। सामाजिक सुरक्षा संहिता 2020 गिग व प्लेटफ़ॉर्म कर्मियों को अलग संरक्षित वर्ग मानती है।")}],
  steps:[
@@ -1026,16 +1028,16 @@ CATS.push(
    p:L("Zero liability where the loss is due to a third-party breach and the customer notifies within three working days of receiving the bank's communication; limited liability, capped by account type, for notification on the fourth to seventh working day; bank policy beyond that. The bank must credit the amount within ten working days. These rules began life in the RBI circular of 6 July 2017 and now sit in the Reserve Bank of India (Commercial Banks – Responsible Business Conduct) Directions, 2025 (RBI/DOR/2025-26/170, 28 November 2025) at paragraphs 67 to 69 — cite the Directions, not the circular. Revised directions finalised on 24 June 2026 take effect on 1 January 2027.","जहाँ हानि तृतीय पक्ष की चूक से हो और ग्राहक बैंक की सूचना मिलने के तीन कार्य दिवसों में बताए, वहाँ शून्य दायित्व; चौथे से सातवें कार्य दिवस में सूचना पर खाता प्रकार के अनुसार सीमित दायित्व; उसके बाद बैंक की नीति। बैंक को दस कार्य दिवसों में राशि जमा करनी होगी। ये नियम 6 जुलाई 2017 के आरबीआई परिपत्र से आरंभ हुए और अब भारतीय रिज़र्व बैंक (वाणिज्यिक बैंक – उत्तरदायी व्यावसायिक आचरण) निदेश, 2025 (RBI/DOR/2025-26/170, 28 नवंबर 2025) के पैरा 67 से 69 में हैं — परिपत्र नहीं, निदेश उद्धृत करें। 24 जून 2026 को अंतिम रूप दिए गए संशोधित निदेश 1 जनवरी 2027 से प्रभावी।"),
    url:"https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13140"}],
  flags:[
-  {kw:["digital arrest","cbi","police called","ed","customs","parcel","डिजिटल अरेस्ट","सीबीआई","पार्सल","कस्टम"],
+  {kw:["digital arrest","cbi","police called","ed","customs","parcel","डिजिटल अरेस्ट","सीबीआई","पार्सल","कस्टम","कस्टम्स"],
    t:L("This is the 'digital arrest' scam — stop paying immediately","यह 'डिजिटल अरेस्ट' ठगी है — तुरंत भुगतान बंद करें"),
    d:L("No agency in India conducts arrests, interrogations or case closures over video call, and none accepts money to 'clear' a case. Disconnect, do not transfer anything further, and report on 1930 today. If you have already paid, the same three-day banking clock applies.","भारत में कोई एजेंसी वीडियो कॉल पर गिरफ़्तारी, पूछताछ या मामला बंद नहीं करती, और न 'मामला साफ़' करने के लिए पैसे लेती है। कॉल काटें, और पैसा न भेजें, आज ही 1930 पर सूचित करें। यदि भुगतान हो चुका है, वही तीन दिन की बैंकिंग समय-सीमा लागू है।"),sev:3},
   {kw:["otp","password","pin","shared","link","clicked","ओटीपी","पासवर्ड","पिन","लिंक","क्लिक"],
    t:L("Sharing an OTP does not automatically make you liable","ओटीपी साझा करने से आप स्वतः उत्तरदायी नहीं हो जाते"),
    d:L("Banks often say the customer 'shared credentials' and therefore bears the loss. Under the RBI framework, once you report, everything after the report is the bank's liability — and the bank must prove your negligence, not merely assert it. Say this in your written complaint.","बैंक प्रायः कहते हैं कि ग्राहक ने 'क्रेडेंशियल साझा किए' इसलिए हानि उसी की। आरबीआई ढाँचे के अनुसार, सूचना देने के बाद का सब कुछ बैंक का दायित्व है — और बैंक को आपकी लापरवाही सिद्ध करनी होगी, केवल कहना पर्याप्त नहीं। लिखित शिकायत में यह लिखें।")},
-  {kw:["investment","trading","crypto","returns","app","telegram","निवेश","ट्रेडिंग","क्रिप्टो","रिटर्न","टेलीग्राम"],
+  {kw:["investment","trading","crypto","cryptocurrency","returns","app","telegram","निवेश","ट्रेडिंग","क्रिप्टो","क्रिप्टोकरेंसी","रिटर्न","रिटर्न्स","टेलीग्राम"],
    t:L("Investment-app fraud needs the money trail, not the app","निवेश ऐप ठगी में सबूत ऐप नहीं, पैसे का रास्ता है"),
    d:L("The app will vanish; the bank and UPI records will not. List every transfer with date, amount, UPI ID and beneficiary account, and give that table to 1930 and to your bank. That table is what lets an investigating officer freeze accounts down the chain.","ऐप गायब हो जाएगा; बैंक व यूपीआई रिकॉर्ड नहीं। हर हस्तांतरण की तारीख़, रकम, यूपीआई आईडी व लाभार्थी खाता सूचीबद्ध करें और यह तालिका 1930 तथा बैंक को दें। इसी तालिका से जाँच अधिकारी आगे के खाते फ्रीज़ कर पाता है।")},
-  {kw:["photo","video","nude","blackmail","sextortion","threat","अश्लील","ब्लैकमेल","धमकी","सेक्सटॉर्शन"],
+  {kw:["photo","photograph","video","nude","blackmail","sextortion","threat","अश्लील","ब्लैकमेल","धमकी","सेक्सटॉर्शन"],
    t:L("Sextortion: do not pay, and report anonymously if you prefer","सेक्सटॉर्शन: भुगतान न करें, चाहें तो गुमनाम शिकायत करें"),
    d:L("Payment always leads to a second demand. cybercrime.gov.in accepts anonymous reports of obscene content, and content can be taken down under the intermediary rules. Preserve the profile link and screenshots before blocking anyone.","भुगतान से हमेशा दूसरी माँग आती है। cybercrime.gov.in अश्लील सामग्री की गुमनाम शिकायत लेता है और मध्यवर्ती नियमों के तहत सामग्री हटाई जा सकती है। किसी को ब्लॉक करने से पहले प्रोफ़ाइल लिंक व स्क्रीनशॉट सुरक्षित करें।"),sev:3}],
  steps:[
@@ -1066,7 +1068,7 @@ CATS.push(
  moot:{open:L("Before the Banking Ombudsman. The bank appears through its nodal officer.","बैंकिंग लोकपाल के समक्ष। बैंक अपने नोडल अधिकारी के माध्यम से उपस्थित।"),
   rounds:[
    {opp:L("The transaction was authenticated by an OTP delivered to the complainant's own registered mobile. The system worked as designed.","लेनदेन शिकायतकर्ता के अपने पंजीकृत मोबाइल पर भेजे गए ओटीपी से प्रमाणित हुआ। प्रणाली ने वैसा ही काम किया जैसा अपेक्षित था।"),
-    kw:["deceived","impersonat","posing","bank officer","fraud","not authorise","never authorised","third party","भ्रमित","प्रतिरूपण","बैंक अधिकारी","ठग","अनुमति नहीं","तृतीय पक्ष"],
+    kw:["deceived","impersonat*","posing","fraudster","fraudulent","bank officer","fraud","not authorise","never authorised","third party","भ्रमित","प्रतिरूपण","बैंक अधिकारी","ठग","अनुमति नहीं","तृतीय पक्ष"],
     want:L("That authentication is not authorisation: the OTP was obtained by a third party impersonating the bank, so this is a third-party breach where the framework puts liability on the bank once reported in time.","प्रमाणीकरण अनुमति नहीं है: ओटीपी बैंक का रूप धरे तृतीय पक्ष ने प्राप्त किया, अतः यह तृतीय-पक्ष चूक है जहाँ समय पर सूचना देने पर दायित्व बैंक का है।"),
     judge:L("When exactly did you report, and to whom? Give me the date and the time.","आपने ठीक कब और किसे सूचित किया? मुझे तारीख़ और समय बताइए।")},
    {opp:L("The complainant was negligent in sharing credentials. Liability therefore rests with the customer.","शिकायतकर्ता ने क्रेडेंशियल साझा कर लापरवाही की। अतः दायित्व ग्राहक का है।"),
@@ -1116,10 +1118,10 @@ CATS.push(
   {kw:["builder","flat","possession","project","apartment","rera","बिल्डर","फ़्लैट","कब्ज़ा","परियोजना","रेरा"],
    t:L("Go to RERA, not the civil court","दीवानी न्यायालय नहीं, रेरा जाएँ"),
    d:L("A RERA complaint against a registered project is faster, cheaper and decided by a specialist authority. Check the project's registration number on your State RERA website first — an unregistered project changes the strategy and is itself a violation you can report.","पंजीकृत परियोजना के विरुद्ध रेरा शिकायत तेज़, सस्ती और विशेषज्ञ प्राधिकरण द्वारा तय होती है। पहले अपने राज्य की रेरा वेबसाइट पर परियोजना का पंजीकरण नंबर जाँचें — अपंजीकृत परियोजना रणनीति बदल देती है और स्वयं में उल्लंघन है जिसकी शिकायत की जा सकती है।")},
-  {kw:["encroach","wall","boundary","neighbour","neighbor","अतिक्रमण","दीवार","सीमा","पड़ोसी"],
+  {kw:["encroach","encroachment","wall","boundary","neighbour","neighbor","अतिक्रमण","दीवार","सीमा","पड़ोसी"],
    t:L("Get the demarcation done before the argument hardens","विवाद बढ़ने से पहले सीमांकन करा लें"),
    d:L("Apply to the tehsildar for an official demarcation by the revenue surveyor. That report, not your measurement, is what a court will act on — and applying for it also fixes the date you objected.","तहसीलदार को राजस्व अमीन से आधिकारिक सीमांकन हेतु आवेदन दें। न्यायालय आपकी नाप पर नहीं, उसी रिपोर्ट पर कार्रवाई करेगा — और आवेदन करना यह तारीख़ भी तय कर देता है कि आपने कब आपत्ति की।")},
-  {kw:["ancestral","father","share","inherit","partition","brother","sister","पैतृक","पिता","हिस्सा","बँटवारा","भाई","बहन"],
+  {kw:["ancestral","father","share","inherit","inheritance","partition","brother","sister","पैतृक","पिता","हिस्सा","बँटवारा","भाई","बहन"],
    t:L("A partition suit is not the only first step","बँटवारा वाद ही एकमात्र पहला कदम नहीं"),
    d:L("Before litigating, obtain certified copies of the mutation record, the family tree from the revenue office and the death certificate. Many partition disputes settle at Lok Adalat once the record is clear on paper.","मुक़दमे से पहले दाख़िल-ख़ारिज अभिलेख, राजस्व कार्यालय से वंशावली और मृत्यु प्रमाण पत्र की प्रमाणित प्रतियाँ लें। काग़ज़ पर रिकॉर्ड स्पष्ट होते ही कई बँटवारा विवाद लोक अदालत में निपट जाते हैं।")}],
  steps:[
@@ -1157,7 +1159,7 @@ CATS.push(
     want:L("Your payment ledger against their demand letters, showing each instalment paid and when — and that no default notice was issued at the time.","उनके माँग पत्रों के विरुद्ध आपका भुगतान विवरण, जिसमें हर किश्त और उसकी तारीख़ हो — और यह कि उस समय कोई चूक-नोटिस जारी नहीं हुआ।"),
     judge:L("Was a default notice issued contemporaneously? If not, this argument is an afterthought.","क्या उसी समय चूक-नोटिस जारी हुआ था? यदि नहीं, तो यह तर्क बाद की सोच है।")},
    {opp:L("The allottee has already taken possession of a similar unit and cannot now claim a refund.","आवंटी ने पहले ही समान इकाई का कब्ज़ा ले लिया है और अब रिफंड का दावा नहीं कर सकते।"),
-    kw:["section 18","choice","withdraw","interest","never took","possession certificate","not offered","धारा 18","विकल्प","हटना","ब्याज","कभी नहीं लिया","कब्ज़ा प्रमाण"],
+    kw:["section 18","choice","withdraw","withdrawal","interest","never took","possession certificate","not offered","धारा 18","विकल्प","हटना","ब्याज","कभी नहीं लिया","कब्ज़ा प्रमाण"],
     want:L("That Section 18 gives the choice to the allottee, and that no valid offer of possession with an occupancy certificate was ever made to you.","धारा 18 विकल्प आवंटी को देती है, और आपको कभी भी अधिभोग प्रमाण पत्र सहित वैध कब्ज़ा प्रस्ताव नहीं दिया गया।"),
     judge:L("Was an occupancy certificate obtained before the offer of possession? That is the test.","कब्ज़ा प्रस्ताव से पहले अधिभोग प्रमाण पत्र लिया गया था? यही कसौटी है।")}]}},
 
@@ -1198,10 +1200,10 @@ CATS.push(
   {kw:["hit and run","ran away","fled","no number","escaped","हिट एंड रन","भाग गया","नंबर नहीं","फरार"],
    t:L("Hit-and-run has its own fund — claim it separately","हिट-एंड-रन की अपनी निधि है — अलग से दावा करें"),
    d:L("Even with no vehicle and no driver, the 2022 hit-and-run scheme pays ₹2 lakh for death and ₹50,000 for grievous hurt from the Motor Vehicle Accident Fund, through the district Claims Enquiry Officer. File the FIR the same day; the scheme runs on the police record.","वाहन व चालक न मिलने पर भी 2022 की हिट-एंड-रन योजना मोटर वाहन दुर्घटना निधि से, ज़िला दावा जाँच अधिकारी के माध्यम से, मृत्यु पर ₹2 लाख व गंभीर चोट पर ₹50,000 देती है। उसी दिन प्राथमिकी दर्ज कराएँ; योजना पुलिस रिकॉर्ड पर चलती है।"),sev:3},
-  {kw:["death","died","expired","killed","मृत्यु","मौत","निधन","जान"],
+  {kw:["death","died","expired","killed","मृत्यु","मौत","निधन","जान चली","जान गंवा","जान गँवा"],
    t:L("Claim under Section 166, not only Section 164","केवल धारा 164 नहीं, धारा 166 के अंतर्गत भी दावा करें"),
    d:L("Where the deceased was earning, a Section 166 claim assessed on loss of dependency is usually many times larger than the fixed Section 164 amount, and anything already paid is adjusted against the final award. Before signing any settlement or discharge, take advice — a full-and-final receipt can be read as giving up the larger claim.","जहाँ मृतक कमाता था, वहाँ आश्रितता की हानि पर आकलित धारा 166 का दावा धारा 164 की निश्चित राशि से प्रायः कई गुना अधिक होता है, और पहले से दी गई राशि अंतिम अवार्ड में समायोजित होती है। कोई समझौता या डिस्चार्ज हस्ताक्षरित करने से पहले सलाह लें — पूर्ण एवं अंतिम रसीद को बड़ा दावा छोड़ देने के रूप में पढ़ा जा सकता है।"),sev:3},
-  {kw:["insurance","rejected","repudiat","licence","license","बीमा","खारिज","अस्वीकृत","लाइसेंस"],
+  {kw:["insurance","rejected","repudiat*","licence","license","बीमा","खारिज","अस्वीकृत","लाइसेंस"],
    t:L("A licence defect is a defence against the owner, not against you","लाइसेंस की खामी मालिक के विरुद्ध बचाव है, आपके विरुद्ध नहीं"),
    d:L("Tribunals routinely apply 'pay and recover': the insurer pays the victim first and recovers from the owner afterwards. Ask for that direction expressly in your claim petition.","अधिकरण सामान्यतः 'भुगतान करो और वसूलो' लागू करते हैं: बीमाकर्ता पहले पीड़ित को भुगतान करता है, फिर मालिक से वसूलता है। दावा याचिका में यह निर्देश स्पष्ट रूप से माँगें।")}],
  steps:[
@@ -1236,7 +1238,7 @@ CATS.push(
     want:L("The FIR and site plan showing where the impact occurred, the police view on rash driving, and any witness statement recorded at the time.","प्राथमिकी व नक्शा-नज़री जो टक्कर का स्थान दिखाए, उतावलेपन पर पुलिस का मत, और उस समय दर्ज कोई गवाह का बयान।"),
     judge:L("What does the site plan show? I will read the record before I read the arguments.","नक्शा-नज़री क्या दिखाता है? तर्क पढ़ने से पहले मैं अभिलेख पढ़ूँगा।")},
    {opp:L("The driver did not hold a valid licence, so the policy does not respond. The insurer is not liable.","चालक के पास वैध लाइसेंस नहीं था, अतः पॉलिसी लागू नहीं। बीमाकर्ता उत्तरदायी नहीं।"),
-    kw:["pay and recover","owner","insurer","third party","recover","direction","भुगतान करो","वसूलो","स्वामी","बीमाकर्ता","तृतीय पक्ष","निर्देश"],
+    kw:["pay and recover","owner","insurer","third party","recover","recovery","direction","भुगतान करो","वसूलो","स्वामी","बीमाकर्ता","तृतीय पक्ष","निर्देश"],
     want:L("Ask for a pay-and-recover direction: the insurer satisfies the award and recovers from the owner, so the licence dispute is settled between them and not on your back.","'भुगतान करो और वसूलो' का निर्देश माँगें: बीमाकर्ता अवार्ड चुकाए और स्वामी से वसूले, जिससे लाइसेंस विवाद उन्हीं के बीच तय हो, आपके ऊपर नहीं।"),
     judge:L("The breach, if any, is between insurer and owner. Claimant — do you press for pay and recover?","चूक, यदि है, तो बीमाकर्ता व स्वामी के बीच है। दावेदार — क्या आप 'भुगतान करो और वसूलो' पर ज़ोर देते हैं?")},
    {opp:L("The income claimed is unproved. There is no salary slip or income tax return on record.","दावा की गई आय असिद्ध है। रिकॉर्ड पर कोई वेतन पर्ची या आयकर विवरणी नहीं।"),
@@ -1279,7 +1281,7 @@ CATS.push(
    p:L("Subjecting a woman to cruelty — conduct likely to drive her to suicide or grave injury, or harassment to coerce a dowry demand — is a cognizable, non-bailable offence, in addition to the civil reliefs under the 2005 Act.","किसी महिला को क्रूरता का शिकार बनाना — ऐसा आचरण जो उसे आत्महत्या या गंभीर क्षति की ओर ले जाए, या दहेज की माँग हेतु उत्पीड़न — 2005 के अधिनियम के दीवानी अनुतोषों के अतिरिक्त एक संज्ञेय, अजमानतीय अपराध है।"),
    url:"https://www.indiacode.nic.in/handle/123456789/20062"}],
  flags:[
-  {kw:["afraid","scared","tonight","beat","hit","threat","unsafe","hurt","डर","आज रात","मार","धमकी","असुरक्षित","चोट"],
+  {kw:["afraid","scared","tonight","beat","hit","threat","unsafe","hurt","डर","आज रात","मार","मारपीट","धमकी","असुरक्षित","चोट"],
    t:L("If you are unsafe right now, safety comes before paperwork","यदि आप अभी असुरक्षित हैं, तो काग़ज़ी कार्रवाई से पहले सुरक्षा"),
    d:L("Call 181 (women's helpline) or 112 now. One Stop Centres in most districts provide immediate shelter, medical help and a police link in a single place, at any hour, free. The legal application can be filed tomorrow; tonight is about being safe.","अभी 181 (महिला हेल्पलाइन) या 112 पर कॉल करें। अधिकांश ज़िलों के वन स्टॉप सेंटर एक ही जगह, किसी भी समय, निःशुल्क तत्काल आश्रय, चिकित्सा सहायता और पुलिस से संपर्क देते हैं। कानूनी आवेदन कल भी हो सकता है; आज रात सुरक्षित रहना ज़रूरी है।"),sev:3},
   {kw:["dowry","gold","jewellery","stridhan","demand","दहेज","सोना","गहने","स्त्रीधन","माँग"],
@@ -1445,7 +1447,7 @@ CATS.push(
    p:L("A Magistrate empowered under Section 210 may, after considering the application, order an investigation — but only after the applicant has made the application under Section 173(4), supported by an affidavit, and after the Magistrate has considered the submissions of the concerned police officer.","धारा 210 के अंतर्गत सशक्त मजिस्ट्रेट आवेदन पर विचार कर जाँच का आदेश दे सकता है — किंतु तभी जब आवेदक ने धारा 173(4) के अंतर्गत, शपथ पत्र सहित आवेदन किया हो और मजिस्ट्रेट ने संबंधित पुलिस अधिकारी का पक्ष सुन लिया हो।"),
    url:"https://www.indiacode.nic.in/handle/123456789/20099"}],
  flags:[
-  {kw:["refuse","refused","not registering","won't write","denied","इनकार","दर्ज नहीं","लिख नहीं","मना"],
+  {kw:["refuse","refused","not registering","won't write","denied","इनकार","दर्ज नहीं","लिख नहीं","मना कर","मना किया"],
    t:L("Refusal has a defined escalation — use it in order","इनकार की निर्धारित प्रक्रिया है — क्रम से उपयोग करें"),
    d:L("Ask for a written refusal first; most stations register the FIR rather than put a refusal in writing. If they still will not, post the complaint to the Superintendent of Police under Section 173(4) — by post, because the postal receipt is what proves it. Only after that does the Magistrate route under Section 175(3) open, and it needs an affidavit.","पहले लिखित इनकार माँगें; अधिकांश थाने इनकार लिखने के बजाय प्राथमिकी दर्ज कर लेते हैं। फिर भी न करें, तो धारा 173(4) के अंतर्गत शिकायत पुलिस अधीक्षक को डाक से भेजें — डाक से इसलिए कि डाक रसीद ही प्रमाण है। उसके बाद ही धारा 175(3) का मजिस्ट्रेट मार्ग खुलता है, और उसमें शपथ पत्र चाहिए।"),sev:3},
   {kw:["another district","other state","outside","zero fir","दूसरे ज़िले","दूसरे राज्य","बाहर","ज़ीरो"],
@@ -1482,11 +1484,11 @@ CATS.push(
  moot:{open:L("Before the Judicial Magistrate on an application under Section 175(3). The Station House Officer is present.","धारा 175(3) के आवेदन पर न्यायिक मजिस्ट्रेट के समक्ष। थानाध्यक्ष उपस्थित।"),
   rounds:[
    {opp:L("The dispute is purely civil in nature. No cognizable offence is made out and the applicant is misusing the criminal process.","विवाद पूर्णतः दीवानी प्रकृति का है। कोई संज्ञेय अपराध नहीं बनता और आवेदक आपराधिक प्रक्रिया का दुरुपयोग कर रहे हैं।"),
-    kw:["cheating","dishonest","intention","theft","forgery","threat","offence","section","छल","बेईमानी","आशय","चोरी","कूटरचना","धमकी","अपराध","धारा"],
+    kw:["cheating","dishonest","dishonestly","intention","theft","forgery","threat","offence","section","छल","बेईमानी","आशय","चोरी","कूटरचना","धमकी","अपराध","धारा"],
     want:L("The specific criminal ingredient in your facts — dishonest intention from the beginning, theft, forgery, threat — and the provision it falls under, not just that you were wronged.","आपके तथ्यों में विशिष्ट आपराधिक तत्व — आरंभ से बेईमान आशय, चोरी, कूटरचना, धमकी — और वह धारा जिसमें यह आता है; केवल यह नहीं कि आपके साथ अन्याय हुआ।"),
     judge:L("Which cognizable offence, and on which facts? Name the ingredient, not the grievance.","कौन-सा संज्ञेय अपराध, और किन तथ्यों पर? तत्व बताइए, शिकायत नहीं।")},
    {opp:L("The applicant never approached the police station. There is no record of any complaint.","आवेदक कभी थाने आए ही नहीं। किसी शिकायत का कोई रिकॉर्ड नहीं।"),
-    kw:["stamped","receipt","diary","copy","postal","registered post","date","time","acknowledgement","मुहर","रसीद","डायरी","प्रति","डाक","रजिस्टर्ड","तारीख़","समय","पावती"],
+    kw:["stamped","receipt","diary","copy","postal","registered post","date","time","acknowledgement","मुहर","रसीद","डायरी","प्रति","डाक","डाकघर","रजिस्टर्ड","तारीख़","समय","पावती"],
     want:L("Your stamped copy with the diary number, or the registered post receipt of the complaint to the Superintendent — the document that fixes the date you approached.","डायरी संख्या सहित आपकी मुहर लगी प्रति, या अधीक्षक को भेजी शिकायत की रजिस्टर्ड डाक रसीद — वह दस्तावेज़ जो आपके जाने की तारीख़ तय करे।"),
     judge:L("Produce the postal receipt. Section 173(4) requires it and it settles this point at once.","डाक रसीद प्रस्तुत करें। धारा 173(4) इसकी अपेक्षा करती है और यह बिंदु तुरंत तय कर देती है।")},
    {opp:L("There is unexplained delay of several weeks in coming forward. The complaint is an afterthought.","सामने आने में कई सप्ताह की अस्पष्ट देरी है। शिकायत बाद की सोच है।"),
@@ -1529,7 +1531,10 @@ function wireMics(root){(root||document).querySelectorAll("[data-mic]").forEach(
 
 /* ══ deadline engine ══════════════════════════════════════════════ */
 function addDays(d,n){const x=new Date(d.getTime());x.setDate(x.getDate()+n);return x;}
-function isoOf(d){return d.toISOString().slice(0,10);}
+/* Local calendar date as YYYY-MM-DD. Never toISOString(): that is UTC, and in
+   IST (UTC+5:30) local midnight is 18:30 the previous day, so every date
+   would come out one day early. */
+function isoOf(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
 function milestonesOf(c){
   const rec=MS[c.id]; if(!rec||!S.date)return[];
   const inc=new Date(S.date+"T00:00:00");
@@ -1591,7 +1596,7 @@ function docFields(){
     when:S.date?fmtDate(S.date):T2("[date of the incident]","[घटना की तारीख़]"),
     amt:S.amount?("₹"+Number(S.amount).toLocaleString("en-IN")):T2("[amount]","[रकम]"),
     facts:S.desc.trim()||T2("[briefly, what happened]","[संक्षेप में, क्या हुआ]"),
-    today:fmtDate(new Date().toISOString().slice(0,10))
+    today:fmtDate(isoOf(new Date()))
   };
 }
 function docText(pa){
@@ -2138,13 +2143,56 @@ police:{money:false,
 const S={cat:null,desc:"",date:"",amount:"",you:"",them:"",city:"",ev:{},have:{},doc:null,
   noticeSent:"",dayRate:"",claim:"",offer:"",doneMs:{},aid:{},aidInc:"",aidCap:"",aidDoc:false,view:"intake",tab:0,
   moot:{started:false,i:0,log:[],dim:{docs:0,dates:0,law:0,answer:0},done:false}};
-const TODAY=new Date(new Date().toDateString());
+/* Local midnight today. Re-read on every renderFile(), so a tab left open
+   past midnight does not keep counting days from yesterday. */
+function startOfToday(){const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate());}
+let TODAY=startOfToday();
 
 /* ══ analysis engine ══════════════════════════════════════════════
    Deterministic and inspectable: keyword flags refine a reviewed
    record, severity and odds are computed from named inputs.        */
-function hay(){return (S.desc+" "+S.city).toLowerCase();}
-function matchFlags(c){const h=hay();return (c.flags||[]).filter(f=>f.kw.some(k=>h.includes(k.toLowerCase())));}
+/* Keyword matching. A keyword matches a whole word plus its common
+   inflections, never the inside of another word: "fir" must not fire on
+   "first", "ed" on "received", "cut" on "Cuttack", "मार" on "मार्च".
+   JS \b is ASCII-only and never matches beside Devanagari, so word edges
+   are tested with Unicode classes (u flag; no lookbehind, for old Safari).
+   - Text and keyword are folded alike: NFD, nukta dropped, curly ' made straight.
+   - English: the last word may take s/es/ed/ing/en (y→ies/ied/ying,
+     e→es/ed/ing). A last word of 3 letters or fewer takes only s/es, or
+     ed/ing after a doubled final letter (cut→cutting), so "fir" never
+     matches "fired" and "fee" never matches "feed".
+   - Devanagari: the last word may take one vowel sign and one common
+     suffix (ा, ना, ने, ता, या, ों …) but never a virama, so मार ≠ मार्च.
+   - A trailing * marks a stem: it matches any word that begins with it.
+   - A keyword that starts with a symbol (₹) matches anywhere.        */
+const KW_RX=new Map();
+function kwFold(s){return String(s).normalize("NFD").replace(/़/g,"").replace(/[‘’]/g,"'");}
+function kwRx(k){
+  let rx=KW_RX.get(k); if(rx)return rx;
+  let w=kwFold(k).trim().toLowerCase(),stem=false;
+  if(w.endsWith("*")){stem=true;w=w.slice(0,-1);}
+  const q=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/\s+/g,"\\s+");
+  const first=w[0]||"",last=w[w.length-1]||"",NOT_L="(?![\\p{L}\\p{M}])";
+  const pre=/[\p{L}\p{M}]/u.test(first)?"(?:^|[^\\p{L}\\p{M}])":(/\p{N}/u.test(first)?"(?:^|[^\\p{L}\\p{M}\\p{N}])":"");
+  let body=q(w),post="";
+  if(stem)post="";
+  else if(/[a-z]/.test(last)){
+    const lw=w.split(/\s+/).pop();
+    if(lw.length<=3)post=(last==="y"?"(?:s|ed|ing)?":"(?:s|es|"+last+"ed|"+last+"ing)?")+NOT_L;
+    else if(last==="y"){body=q(w.slice(0,-1));post="(?:y|ies|ied|ying|ys)"+NOT_L;}
+    else if(last==="e"){body=q(w.slice(0,-1));post="(?:e(?:s|d|n)?|ing)"+NOT_L;}
+    else post="(?:(?:en)?(?:s|es|ed|ing)?|"+last+"(?:ed|ing))"+NOT_L;
+  }
+  else if(/[ऀ-ॿ]/.test(last))
+    post="[\\u093E-\\u094C\\u0901\\u0902]?(?:ना|ने|नी|ता|ते|ती|या|ये|यी|याँ|यों|ई|ए|एँ|ओं|ों|ें|कर|जी)?"+NOT_L;
+  else if(/\p{N}/u.test(last))post="(?!\\p{N})";
+  rx=new RegExp(pre+body+post,"iu");
+  KW_RX.set(k,rx);return rx;
+}
+/* text must already be folded with kwFold */
+function kwHit(text,k){return kwRx(k).test(text);}
+function hay(){return kwFold(S.desc);}
+function matchFlags(c){const h=hay();return (c.flags||[]).filter(f=>f.kw.some(k=>kwHit(h,k)));}
 function limitOf(c,flags){const o=flags.find(f=>f.limitOverride);return o?o.limitOverride:c.limit;}
 function clockOf(c,flags){
   const lim=limitOf(c,flags);
@@ -2190,7 +2238,7 @@ function notice(c,flags){
   const when=S.date?fmtDate(S.date):T(L("[date of the incident]","[घटना की तारीख़]"));
   const amt=S.amount?("₹"+Number(S.amount).toLocaleString("en-IN")):T(L("[amount]","[रकम]"));
   const facts=S.desc.trim()||T(L("[state briefly what happened]","[संक्षेप में बताएँ क्या हुआ]"));
-  const today=fmtDate(new Date().toISOString().slice(0,10));
+  const today=fmtDate(isoOf(new Date()));
   const l1=c.laws[0],l2=c.laws[1];
   const cite=x=>T(x.n)+", "+(typeof x.cite==="string"?x.cite:T(x.cite));
   const forum=T(c.steps[3]?c.steps[3].where:c.steps[c.steps.length-1].where);
@@ -2271,14 +2319,17 @@ Note: ${flags.map(f=>T(f.t)).join(" · ")}`:""}`);
 }
 
 /* ══ moot court engine ════════════════════════════════════════════ */
-const RX_DATE=/(\b\d{1,2}\s*[\/\-.]\s*\d{1,2}\b)|(\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b)|(\b(19|20)\d{2}\b)|(तारीख|दिनांक|जनवरी|फरवरी|मार्च|अप्रैल|मई|जून|जुलाई|अगस्त|सितंबर|अक्टूबर|नवंबर|दिसंबर)/i;
-const RX_LAW=/((section|sec\.?|s\.)\s*\d+)|(धारा\s*\d+)|(act|अधिनियम|संहिता|नियम|rules?)\b/i;
+/* Month names must be whole words ("decided" is not December); "may" counts
+   only beside a number, since it is far more often the verb. */
+const RX_DATE=/(\b\d{1,2}\s*[\/\-.]\s*\d{1,2}\b)|(\b(jan(uary)?|feb(ruary)?|mar(ch)?|apr(il)?|june?|july?|aug(ust)?|sep(t(ember)?)?|oct(ober)?|nov(ember)?|dec(ember)?)\b)|(\b\d{1,2}(st|nd|rd|th)?\s+may\b|\bmay\s+\d{1,4}\b)|(\b(19|20)\d{2}\b)|(तारीख|दिनांक|जनवरी|फरवरी|मार्च|अप्रैल|मई|जून|जुलाई|अगस्त|सितंबर|अक्टूबर|नवंबर|दिसंबर)/i;
+/* "act"/"rule" as whole words only, so "contract" and "facts" do not count. */
+const RX_LAW=/(?:^|[^\p{L}\p{M}])(?:(?:section|sec\.?|s\.)\s*\p{Nd}+|धारा\s*\p{Nd}+|(?:acts?|rules?|अधिनियम|संहिता|नियमों|नियम)(?![\p{L}\p{M}]))/iu;
 function scoreReply(txt,round){
-  const t=txt.toLowerCase(),r={};
-  r.docs=DOCWORDS.some(w=>t.includes(w))?1:0;
+  const t=kwFold(txt),r={};
+  r.docs=DOCWORDS.some(w=>kwHit(t,w))?1:0;
   r.dates=RX_DATE.test(txt)?1:0;
-  r.law=RX_LAW.test(txt)?1:0;
-  const hits=round.kw.filter(k=>t.includes(k.toLowerCase())).length;
+  r.law=RX_LAW.test(t)?1:0;
+  const hits=round.kw.filter(k=>kwHit(t,k)).length;
   r.answer=hits>=2?1:(hits===1?.5:0);
   if(txt.trim().split(/\s+/).length<4)Object.keys(r).forEach(k=>r[k]=0);
   return r;
@@ -2320,7 +2371,7 @@ function renderIntake(){
       </div>
       <div class="row">
         <div class="field"><label for="date">${esc(T(UI.dateL))} <span class="hint">— ${esc(T(UI.dateH))}</span></label>
-          <input type="date" id="date" value="${esc(S.date)}" max="${new Date().toISOString().slice(0,10)}"></div>
+          <input type="date" id="date" value="${esc(S.date)}" max="${isoOf(new Date())}"></div>
         <div class="field"><label for="amount">${esc(T(UI.amtL))} <span class="hint">— ${esc(T(UI.amtH))}</span></label>
           <input type="number" id="amount" min="0" step="1" value="${esc(S.amount)}" placeholder="0"></div>
       </div>
@@ -2359,6 +2410,7 @@ function resetMoot(){S.moot={started:false,i:0,log:[],dim:{docs:0,dates:0,law:0,
 
 /* ══ render · case file ═══════════════════════════════════════════ */
 function renderFile(){
+  TODAY=startOfToday();
   const c=CATS.find(x=>x.id===S.cat),flags=matchFlags(c),clk=clockOf(c,flags),
         sev=sevOf(c,flags,clk),odds=oddsOf(c,clk),nd=nextDue(c);
   const sevName=[0,UI.sev1,UI.sev2,UI.sev3][sev];
@@ -2672,7 +2724,7 @@ function panelDates(P,c){
   ${needsNotice?`<div class="card"><div class="card-b">
     <div class="field" style="margin:0">
       <label for="nsent">${esc(T(UI.noticeQ))} <span class="hint">— ${esc(T(UI.noticeQH))}</span></label>
-      <input type="date" id="nsent" value="${esc(S.noticeSent)}" max="${new Date().toISOString().slice(0,10)}"
+      <input type="date" id="nsent" value="${esc(S.noticeSent)}" max="${isoOf(new Date())}"
         style="max-width:240px">
     </div>
   </div></div>`:""}

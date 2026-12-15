@@ -55,6 +55,7 @@ Or one at a time:
 | `npm run test:law` | the statutory corrections stay corrected |
 | `npm run test:contrast` | WCAG contrast across all seven tabs |
 | `npm run test:calendar` | 80 .ics files parse, no line over 75 octets |
+| `npm run test:regressions` | dates are right in IST, UTC and US time; keywords match whole words only |
 
 Tests write their screenshots into `screenshots/`.
 

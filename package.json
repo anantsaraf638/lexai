@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node server.js",
-    "test": "node tests/smoke.js && node tests/smoke3.js && node tests/smoke4.js && node tests/smoke5.js && node tests/smoke6.js && node tests/verify-fixes.js && node tests/contrast.js && node tests/icscheck.js",
+    "test": "node tests/smoke.js && node tests/smoke3.js && node tests/smoke4.js && node tests/smoke5.js && node tests/smoke6.js && node tests/verify-fixes.js && node tests/contrast.js && node tests/icscheck.js && node tests/regressions.js",
     "test:tabs": "node tests/smoke.js",
     "test:papers": "node tests/smoke3.js",
     "test:money": "node tests/smoke4.js",
@@ -15,6 +15,7 @@
     "test:law": "node tests/verify-fixes.js",
     "test:contrast": "node tests/contrast.js",
     "test:calendar": "node tests/icscheck.js",
+    "test:regressions": "node tests/regressions.js",
     "deck": "node deck/deck.js"
   },
   "devDependencies": {
