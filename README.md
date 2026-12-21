@@ -22,6 +22,8 @@ The app is `index.html` plus the `fonts/` folder. There is no build step, no ser
 index.html        the whole application
 fonts/            the web fonts it uses (SIL Open Font License, see fonts/LICENSE.txt)
 server.js         a small static server for local use (npm start)
+vercel.json       tells Vercel to serve plain static files, not run server.js
+.vercelignore     limits a deployment to index.html, fonts/ and vercel.json
 tests/            the Playwright test suite
 docs/             landscape research and the solution design document
 deck/             the pitch deck and the script that generates it (out of date)
