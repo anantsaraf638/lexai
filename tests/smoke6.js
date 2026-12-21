@@ -1,7 +1,8 @@
 const {chromium}=require('playwright');
 const path=require('path');
 const APP='file://'+path.resolve(__dirname,'..','index.html');
-const ok=(n,c,x)=>console.log((c?'  PASS  ':'  FAIL  ')+n+(x?'   → '+x:''));
+let fails=0;
+const ok=(n,c,x)=>{if(!c)fails++;console.log((c?'  PASS  ':'  FAIL  ')+n+(x!==undefined&&x!==''?'   → '+x:''));};
 const RANGE={h:[0x0900,0x097F],mr:[0x0900,0x097F],bn:[0x0980,0x09FF],gu:[0x0A80,0x0AFF],
              ta:[0x0B80,0x0BFF],te:[0x0C00,0x0C7F],kn:[0x0C80,0x0CFF]};
 (async()=>{
@@ -50,9 +51,10 @@ const RANGE={h:[0x0900,0x097F],mr:[0x0900,0x097F],bn:[0x0980,0x09FF],gu:[0x0A80,
   ok('category names translate', /ভাড়াটে/.test(cats.join()), cats[0]);
   await p.click('.cat[data-cat="consumer"]'); await p.waitForTimeout(150);
   await p.fill('#desc','ত্রুটিপূর্ণ ফ্রিজ, দোকান টাকা ফেরত দিচ্ছে না');
-  await p.fill('#date','2026-07-10'); await p.fill('#you','Anant Saraf');
-  await p.fill('#them','ABC Electronics'); await p.fill('#city','Kolkata'); await p.fill('#amount','32000');
-  await p.click('#go'); await p.waitForTimeout(350);
+  await p.fill('#date','2026-07-10'); await p.fill('#amount','32000');
+  await p.evaluate(()=>{document.getElementById('opt').open=true;});
+  await p.fill('#you','Meera Sharma'); await p.fill('#them','ABC Electronics'); await p.fill('#city','Kolkata');
+  await p.check('#ok'); await p.click('#go'); await p.waitForTimeout(350);
   ok('case file builds', (await p.$$('.tab')).length===7);
   const tabs=await p.$$eval('.tab',ns=>ns.map(n=>n.textContent.replace(/^\d+/,'').trim()));
   ok('tabs are Bengali', /অধিকার/.test(tabs.join()), tabs.slice(0,3).join(' · '));
@@ -73,7 +75,7 @@ const RANGE={h:[0x0900,0x097F],mr:[0x0900,0x097F],bn:[0x0980,0x09FF],gu:[0x0A80,
   await p.click('.tab[data-tab="2"]'); await p.waitForTimeout(250);
   const notice=await p.textContent('.notice');
   ok('the notice is English', /LEGAL NOTICE|Sir \/ Madam|SUBJECT/i.test(notice), notice.slice(0,60).replace(/\n/g,' '));
-  ok('  but still carries the user details', notice.includes('Anant Saraf'));
+  ok('  but still carries the user details', notice.includes('Meera Sharma'));
 
   console.log('\n── back to English cleanly ───────────────────────');
   await p.selectOption('#langsel','e'); await p.waitForTimeout(350);
@@ -92,4 +94,5 @@ const RANGE={h:[0x0900,0x097F],mr:[0x0900,0x097F],bn:[0x0980,0x09FF],gu:[0x0A80,
 
   console.log('\nPAGE ERRORS:', errs.length?errs.slice(0,5):'none');
   await b.close();
+  process.exit(fails||errs.length?1:0);
 })();
