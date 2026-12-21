@@ -3,6 +3,18 @@
 **v1.0 · August 2026**
 Covers what the system does, how it is built, how it is kept correct, and what it must never do.
 
+> **Status, 21 December 2026.** This document describes the August 2026 design. The app has changed since, and where this text disagrees with the app, the app and the README are right:
+>
+> - **No chance-of-success estimate.** The estimate in 2.4 and the formula in 5.3 were removed: no reviewed method, source or advocate review stood behind the base rates. The app now says it does not estimate a chance of winning, and the tests fail if a percentage chance or "strong case" wording comes back.
+> - **No settlement verdict.** The comparison in 2.4 now shows the two amounts, the difference, the offer as a share of the claim and LexAI's own estimate of the cost of carrying on, with questions to ask. It no longer says whether an offer is good.
+> - **No moot-court verdict.** The verdict bands in 5.4 were removed. The practice shows which of the four things each answer mentioned, and says it cannot judge whether an answer is right.
+> - **Every draft is labelled.** Each generated letter, application and bundle starts with "Draft for review — not legal advice or a final legal filing." and ends with its sources.
+> - **Every result shows its source**, with jurisdiction, version and the date it was last checked. The single "checked August 2026" date is gone.
+> - **Urgent matters go to a person first.** Danger, police or a criminal case, court papers or a near deadline, a child, family violence, scams and high-value matters show a hand-off to a lawyer or legal aid.
+> - **Legal-aid income limits are shown per State, with their source** (2.7 says they are not hardcoded).
+> - **Privacy, terms, contact and sources pages**, a consent box before use, optional names, and an erase button.
+> - **There is no AI model in the app.** The category is chosen by the person, flags come from keyword rules, and everything else is deterministic.
+
 ---
 
 ## 1. The design thesis
@@ -246,6 +258,8 @@ A user who describes a lockout and sees "3 years" has been actively misled. The 
 `max(category_base, any_fired_flag_severity)`, then escalated to **Urgent** if under 25% of the limitation window remains or it has lapsed. Three levels only — Standard, Time-bound, Urgent — because a five-point scale invites false precision.
 
 ### 5.3 Estimated chance of a favourable outcome
+> **Removed in December 2026.** Kept here only as a record. Do not rebuild it without a reviewed method, sources and advocate review; see the status note at the top.
+
 ```
 score = category_base_rate
       + 9   written agreement / bill / receipt
@@ -267,6 +281,8 @@ Two rules make this defensible rather than decorative:
 2. **It is never expressed as a promise.** It is bounded at 92, labelled an estimate, and paired with a written note on what actually drives outcomes in that category.
 
 ### 5.4 Moot court scoring
+> **Changed in December 2026.** The four axes remain as counts of what each answer mentioned; the verdict bands below were removed.
+
 Each reply is scored on four independent axes:
 
 | Axis | Detected by |
@@ -285,7 +301,7 @@ The four axes are the same four things that actually decide a hearing before a D
 ## 6. Safety and refusal boundaries
 
 ### 6.1 Hard boundaries — LexAI never
-- says a user will win, or gives odds as anything but a bounded, explained estimate;
+- says a user will win, or gives any odds or chance of success (changed in December 2026: no estimate at all);
 - cites a case or section it does not display and link;
 - represents anyone, signs anything, or sends anything on a user's behalf;
 - names, ranks or recommends an individual lawyer, or publishes a "win record" — see 6.4;

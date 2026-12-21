@@ -41,7 +41,7 @@ const plus=(iso,n)=>new Date(Date.parse(iso+'T00:00:00Z')+n*86400000).toISOStrin
       return{shown:[...document.querySelectorAll('.tl-d')].map(n=>n.textContent),
         want:milestonesOf(CATS.find(c=>c.id==='tenant')).map(m=>fmtDate(m.iso))};});
     const wantTenant=rows.find(r=>r.id==='tenant').ms.map(m=>plus(m.a==='not'?NOT:INC,m.off));
-    const wantShown=await p.evaluate(a=>a.map(fmtDate),wantTenant);
+    const wantShown=await p.evaluate(a=>a.map(x=>fmtDate(x)),wantTenant);
     ok(JSON.stringify(ui.shown)===JSON.stringify(wantShown),
       `${tz}: Deadlines tab shows ${ui.shown.join(', ')}, expected ${wantShown.join(', ')}`);
     await ctx.close();
@@ -75,32 +75,35 @@ const plus=(iso,n)=>new Date(Date.parse(iso+'T00:00:00Z')+n*86400000).toISOStrin
   const has=(r,start)=>r.flags.some(t=>t.startsWith(start));
   // [category, description, city, flag title prefix, should fire?]
   const KW=[
-    ['tenant','My landlord blocked my number and is keeping my deposit.','Pune','You may have been dispossessed',false],
-    ['tenant','Landlord is not returning my deposit.','Cuttack','Cutting utilities',false],
-    ['tenant','The landlord padlocked the flat while I was away.','','You may have been dispossessed',true],
-    ['tenant','He changed the locks yesterday.','','You may have been dispossessed',true],
-    ['tenant','मकान मालिक ने कमरे पर ताला लगा दिया।','','You may have been dispossessed',true],
-    ['tenant','I was evicted without any notice.','','You may have been dispossessed',true],
-    ['tenant','They cut the electricity on Monday.','','Cutting utilities',true],
-    ['cyber','I received a call and they asked for my details.','','This is the \'digital arrest\'',false],
-    ['cyber','Someone claiming to be from the ED and CBI kept me on video call.','','This is the \'digital arrest\'',true],
-    ['cyber','I clicked a link and shared the OTP.','','Sharing an OTP',true],
-    ['rti','I want to apply again; nothing has happened for 50 years.','','A late fee demand',false],
-    ['rti','They asked me to pay a fee of ₹500 for photocopies.','','A late fee demand',true],
+    ['tenant','My landlord blocked my number and is keeping my deposit.','Pune','You may have been put out',false],
+    ['tenant','Landlord is not returning my deposit.','Cuttack','Cutting water or power',false],
+    ['tenant','The landlord padlocked the flat while I was away.','','You may have been put out',true],
+    ['tenant','He changed the locks yesterday.','','You may have been put out',true],
+    ['tenant','मकान मालिक ने कमरे पर ताला लगा दिया।','','You may have been put out',true],
+    ['tenant','I was evicted without any notice.','','You may have been put out',true],
+    ['tenant','They cut the electricity on Monday.','','Cutting water or power',true],
+    ['cyber','I received a call and they asked for my details.','','This looks like the \'digital arrest\'',false],
+    ['cyber','Someone claiming to be from the ED and CBI kept me on video call.','','This looks like the \'digital arrest\'',true],
+    ['cyber','I clicked a link and shared the OTP.','','Shared an OTP',true],
+    ['rti','I want to apply again; nothing has happened for 50 years.','','A late office may not charge a fee',false],
+    ['rti','They asked me to pay a fee of ₹500 for photocopies.','','A late office may not charge a fee',true],
     ['family','हमारी शादी 15 मार्च को हुई थी।','','If you are unsafe',false],
     ['family','उसने मुझे मारा और धमकी दी।','','If you are unsafe',true],
     ['family','रोज़ मारपीट होती है।','','If you are unsafe',true],
     ['accident','मुझे वहाँ जाना था।','','Hit-and-run',false],
-    ['accident','मुझे वहाँ जाना था।','','Claim under Section 166',false],
-    ['accident','The insurer repudiated the claim.','','A licence defect',true],
-    ['police','त्योहार मनाने गए थे।','','Refusal has a defined',false],
-    ['police','थाने ने एफआईआर लिखने से मना कर दिया।','','Refusal has a defined',true],
-    ['police','The officer said it was the first time.','','Jurisdiction is not',false],
+    ['accident','मुझे वहाँ जाना था।','','A fixed sum can end',false],
+    ['accident','The insurer repudiated the claim.','','The insurer may raise the driver\'s licence',true],
+    ['police','त्योहार मनाने गए थे।','','If the station refuses',false],
+    ['police','थाने ने एफआईआर लिखने से मना कर दिया।','','If the station refuses',true],
+    ['police','The officer said it was the first time.','','Any police station can take',false],
     ['labour','My manager touched me inappropriately.','','A POSH complaint',true],
     ['labour','ऑफिस में छेड़छाड़ हुई।','','A POSH complaint',true],
-    ['labour','I was fired last week.','','Termination adds',true],
+    ['labour','I was fired last week.','','Losing the job has its own deadline',true],
   ];
   for(const [cat,desc,city,flag,want] of KW){
+    // a flag that no longer exists would make a "should not fire" check pass for nothing
+    const exists=await p.evaluate(([cat,flag])=>CATS.find(x=>x.id===cat).flags.some(f=>f.t.e.startsWith(flag)),[cat,flag]);
+    ok(exists,`${cat}: no flag starts with "${flag}"`);
     const r=await run(cat,desc,city);
     ok(has(r,flag)===want,`${cat}: "${desc}"${city?' ['+city+']':''} — flag "${flag}…" ${want?'did not fire':'fired wrongly'} (fired: ${r.flags.join(' | ')||'none'})`);
   }

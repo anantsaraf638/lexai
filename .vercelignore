@@ -1,0 +1,7 @@
+# Deploy only the page, its fonts and the Vercel settings. Tests, docs, the
+# deck, server.js (for local use only) and package.json stay out, so Vercel
+# serves static files instead of running a server function.
+/*
+!/index.html
+!/fonts
+!/vercel.json

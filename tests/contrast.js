@@ -7,11 +7,15 @@ const APP='file://'+path.resolve(__dirname,'..','index.html');
   await p.goto(APP); await p.waitForTimeout(500);
   await p.click('.cat[data-cat="labour"]'); await p.waitForTimeout(120);
   await p.fill('#desc','unpaid salary for three months'); await p.fill('#date','2026-06-13');
-  await p.click('#go'); await p.waitForTimeout(250);
+  await p.check('#ok'); await p.click('#go'); await p.waitForTimeout(250);
   const report=[];
-  for(const tab of [0,1,2,3,4,5,6]){
-    await p.click(`.tab[data-tab="${tab}"]`); await p.waitForTimeout(200);
+  // the seven tabs (help with every fold open), then the four policy pages
+  const views=[0,1,2,3,4,5,6,'privacy','terms','contact','sources'];
+  for(const tab of views){
+    if(typeof tab==='number'){await p.click(`.tab[data-tab="${tab}"]`); await p.waitForTimeout(200);}
+    else{await p.evaluate(h=>location.hash=h,tab); await p.waitForTimeout(250);}
     if(tab===5){const s=await p.$('#startM'); if(s){await s.click();await p.waitForTimeout(200);}}
+    if(tab===6){await p.evaluate(()=>document.querySelectorAll('details').forEach(d=>d.open=true)); await p.waitForTimeout(150);}
     const r=await p.evaluate(()=>{
       const lum=c=>{const [r,g,b]=c.match(/\d+(\.\d+)?/g).map(Number).slice(0,3).map(v=>{v/=255;
         return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);});
@@ -33,6 +37,7 @@ const APP='file://'+path.resolve(__dirname,'..','index.html');
     r.forEach(x=>report.push({tab,...x}));
   }
   const seen=new Set(); const uniq=report.filter(x=>{const k=x.t+x.r;if(seen.has(k))return false;seen.add(k);return true;});
-  console.log(uniq.length?uniq.slice(0,15):'no contrast failures across all seven tabs');
+  console.log(uniq.length?uniq.slice(0,15):'no contrast failures across the seven tabs and the four pages');
   await b.close();
+  process.exit(uniq.length?1:0);
 })();
